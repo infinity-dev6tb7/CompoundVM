@@ -32,7 +32,23 @@ package com.sun.security.jgss;
 public enum InquireType {
     /**
      * Attribute type for retrieving the session key of an
-     * established security context.
+     * established Kerberos 5 security context.
      */
-    KRB5_GET_SESSION_KEY
+    KRB5_GET_SESSION_KEY,
+    /**
+     * Attribute type for retrieving the service ticket flags of an
+     * established Kerberos 5 security context.
+     */
+    KRB5_GET_TKT_FLAGS,
+    /**
+     * Attribute type for retrieving the authorization data in the
+     * service ticket of an established Kerberos 5 security context.
+     * Only supported on the acceptor side.
+     */
+    KRB5_GET_AUTHZ_DATA,
+    /**
+     * Attribute type for retrieving the authtime in the service ticket
+     * of an established Kerberos 5 security context.
+     */
+    KRB5_GET_AUTHTIME
 }
