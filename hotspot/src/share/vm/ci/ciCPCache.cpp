@@ -39,6 +39,7 @@ size_t ciCPCache::get_f1_offset(int index) {
   return in_bytes(f1_offset);
 }
 
+
 // ------------------------------------------------------------------
 // ciCPCache::print
 //
