@@ -25,7 +25,7 @@
 
 package jdk.nashorn.test.models;
 
-
+@SuppressWarnings("javadoc")
 public class NullProvider {
     public static Integer getInteger() { return null; }
     public static Long getLong() { return null; }
