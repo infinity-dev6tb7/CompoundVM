@@ -85,16 +85,17 @@ package jdk.internal.dynalink.beans;
 
 import java.io.Serializable;
 import java.util.Objects;
+import jdk.internal.dynalink.StandardOperation;
 
 /**
  * Object that allows access to the static members of a class (its static
  * methods, properties, and fields), as well as construction of instances using
- * {@code "dyn:new"} operation. In Dynalink, {@link Class} objects are not
- * treated specially and act as ordinary Java objects; you can use e.g. {@code
- * "dyn:getProp:superclass"} as a property getter to invoke
- * {@code clazz.getSuperclass()}. On the other hand, you can not use
+ * {@link StandardOperation#NEW} operation. In Dynalink, {@link Class} objects
+ * are not treated specially and act as ordinary Java objects; you can use e.g.
+ * {@code NamedOperation(GET_PROPERTY, "superclass")} as a property getter to
+ * invoke {@code clazz.getSuperclass()}. On the other hand, you can not use
  * {@code Class} objects to access static members of a class, nor to create new
- * instances of the class using {@code "dyn:new"}. This is consistent with how
+ * instances of the class using {@code NEW}. This is consistent with how
  * {@code Class} objects behave in Java: in Java, you write e.g.
  * {@code new BitSet()} instead of {@code new BitSet.class()}. Similarly, you
  * write {@code System.out} and not {@code System.class.out}. It is this aspect
@@ -119,10 +120,10 @@ import java.util.Objects;
  * constructors taking a single int argument and create an array of the
  * specified size.
  * <p>
- * If the class has several constructors, {@code dyn:new} on {@code StaticClass}
- * will try to select the most specific applicable constructor. You might want
- * to expose a mechanism in your language for selecting a constructor with an
- * explicit signature through
+ * If the class has several constructors, {@link StandardOperation#NEW} on
+ * {@code StaticClass} will try to select the most specific applicable
+ * constructor. You might want to expose a mechanism in your language for
+ * selecting a constructor with an explicit signature through
  * {@link BeansLinker#getConstructorMethod(Class, String)}.
  */
 public final class StaticClass implements Serializable {
