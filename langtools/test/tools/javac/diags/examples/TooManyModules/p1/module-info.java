@@ -21,4 +21,4 @@
  * questions.
  */
 
-module m1 {}
+module m1x {}
