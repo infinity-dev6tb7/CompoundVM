@@ -37,8 +37,3 @@ public @interface Artifact {
     boolean unpack() default true;
 }
 
-@Target(ElementType.TYPE)
-@Retention(RetentionPolicy.RUNTIME)
-@interface ArtifactContainer {
-    Artifact[] value();
-}
