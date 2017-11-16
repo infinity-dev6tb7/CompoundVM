@@ -27,9 +27,12 @@
 
 #include "gc/shared/gcArguments.hpp"
 
+class CollectedHeap;
+
 class SerialArguments : public GCArguments {
 public:
   virtual size_t conservative_max_heap_alignment();
+  virtual CollectedHeap* create_heap();
 };
 
 #endif // SHARE_GC_SERIAL_SERIALARGUMENTS_HPP
