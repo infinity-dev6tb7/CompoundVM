@@ -41,11 +41,6 @@ class JfrStringPoolBuffer : public JfrBuffer {
   void increment(uint64_t value);
   void set_string_pos(uint64_t value);
   void set_string_top(uint64_t value);
-
-  template <typename, typename>
-  friend class JfrLinkedList;
-  template <typename, typename>
-  friend class JfrConcurrentLinkedList;
 };
 
 #endif // SHARE_JFR_RECORDER_STRINGPOOL_JFRSTRINGPOOLBUFFER_HPP
